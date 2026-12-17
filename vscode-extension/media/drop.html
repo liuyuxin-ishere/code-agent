@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--vscode-font-family);
+      font-size: var(--vscode-font-size);
+      color: var(--vscode-foreground);
+      background: var(--vscode-sideBar-background);
+      margin: 0;
+      padding: 12px;
+    }
+    .zone {
+      border: 2px dashed var(--vscode-focusBorder, #3794ff);
+      border-radius: 8px;
+      padding: 24px 16px;
+      text-align: center;
+      min-height: 120px;
+      transition: background 0.15s;
+    }
+    .zone.dragover {
+      background: var(--vscode-list-hoverBackground);
+    }
+    .title { font-weight: 600; margin-bottom: 8px; }
+    .hint { opacity: 0.75; font-size: 0.9em; line-height: 1.5; }
+    .list {
+      margin-top: 12px;
+      text-align: left;
+      max-height: 200px;
+      overflow: auto;
+    }
+    .item {
+      padding: 4px 0;
+      font-size: 0.85em;
+      word-break: break-all;
+      border-bottom: 1px solid var(--vscode-widget-border, transparent);
+    }
+    button {
+      margin-top: 12px;
+      padding: 6px 14px;
+      background: var(--vscode-button-background);
+      color: var(--vscode-button-foreground);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--vscode-button-hoverBackground); }
+  </style>
+</head>
+<body>
+  <div class="zone" id="dropZone">
+    <div class="title">拖放文件到此处</div>
+    <div class="hint">
+      支持从资源管理器或「工作区文件」树拖入。<br />
+      点击「发送到终端」后，路径会插入智码助手终端输入。
+    </div>
+    <div class="list" id="fileList"></div>
+    <button id="sendBtn" style="display:none">发送到终端</button>
+  </div>
+  <script>
+    const vscode = acquireVsCodeApi();
+    const dropZone = document.getElementById('dropZone');
+    const fileList = document.getElementById('fileList');
+    const sendBtn = document.getElementById('sendBtn');
+    let pending = [];
+
+    function render() {
+      fileList.innerHTML = pending.map(p =>
+        `<div class="item">${p}</div>`
+      ).join('');
+      sendBtn.style.display = pending.length ? 'block' : 'none';
+    }
+
+    dropZone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('dragover');
+    });
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      const paths = [];
+      const uriList = e.dataTransfer?.getData('text/uri-list') || '';
+      for (const line of uriList.split(/\r?\n/)) {
+        const t = line.trim();
+        if (!t) continue;
+        try {
+          const u = new URL(t);
+          if (u.protocol === 'file:') {
+            paths.push(decodeURIComponent(u.pathname));
+          }
+        } catch { /* skip */ }
+      }
+      if (paths.length) {
+        vscode.postMessage({ type: 'addPaths', paths });
+      }
+    });
+
+    sendBtn.addEventListener('click', () => {
+      if (pending.length) {
+        vscode.postMessage({ type: 'sendToTerminal', paths: pending });
+        pending = [];
+        render();
+      }
+    });
+
+    window.addEventListener('message', event => {
+      const msg = event.data;
+      if (msg.type === 'addPaths') {
+        for (const p of msg.paths) {
+          if (!pending.includes(p)) pending.push(p);
+        }
+        render();
+      }
+      if (msg.type === 'clear') {
+        pending = [];
+        render();
+      }
+    });
+  </script>
+</body>
+</html>

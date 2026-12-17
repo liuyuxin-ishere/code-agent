@@ -1,0 +1,342 @@
+{
+  "name": "zhima-assistant",
+  "displayName": "智码助手",
+  "description": "Cursor Agent 风格：当前工作目录文件树、拖放附加 @路径、历史对话",
+  "version": "0.4.10",
+  "publisher": "zhima",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:zhima.workspaceFiles",
+    "onView:zhima.currentAgent",
+    "onView:zhima.allProjects"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "智码助手",
+      "properties": {
+        "zhima.runnablePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "智码助手 CLI 根目录（须含 `src/dev-entry.ts`）。**通过 VSIX 安装后必填**（如 `F:\\\\APP\\\\zhima`），也可用命令「设置 CLI 路径」。"
+        },
+        "zhima.workbenchLayout.panelOnRight": {
+          "type": "boolean",
+          "default": true,
+          "description": "终端面板在右侧（左：智码侧栏，中：编辑器，右：终端）"
+        },
+        "zhima.workbenchLayout.autoApply": {
+          "type": "boolean",
+          "default": true,
+          "description": "首次在本工作区激活扩展时自动应用上述布局"
+        },
+        "zhima.cursorLikeMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "接近 Cursor Agent：隐藏欢迎页、禁用预览标签、侧栏智码助手、右侧终端、快捷键"
+        },
+        "zhima.plcnextTheme.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "在 VS Code 中进入智码助手侧栏时自动应用 PLCnext Engineer 配色（Cursor 中始终不生效）"
+        }
+      }
+    },
+    "themes": [
+      {
+        "id": "zhima-plcnext-engineer-light",
+        "label": "PLCnext Engineer Light",
+        "uiTheme": "vs",
+        "path": "./themes/plcnext-engineer-light.json"
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.panel.defaultLocation": "right",
+      "workbench.sideBar.location": "left",
+      "workbench.startupEditor": "none",
+      "workbench.editor.enablePreview": false,
+      "explorer.autoReveal": false
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "zhima-sidebar",
+          "title": "智码助手",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "zhima-sidebar": [
+        {
+          "id": "zhima.currentAgent",
+          "name": "当前 Agent",
+          "type": "tree"
+        },
+        {
+          "id": "zhima.allProjects",
+          "name": "全部项目",
+          "type": "tree"
+        },
+        {
+          "id": "zhima.workspaceFiles",
+          "name": "文件",
+          "type": "tree"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "zhima.workspaceFiles",
+        "contents": "当前工作目录下的文件（类似 Cursor Agent 文件树）。\n\n文件：单击打开 · 双击 `@` 附加\n文件夹：单击展开 · **拖到终端**才写入路径\n\n[新建对话](command:zhima.newChat)"
+      },
+      {
+        "view": "zhima.currentAgent",
+        "contents": "当前工作目录下的对话。\n\n[新建对话](command:zhima.newChat) · 点击对话恢复"
+      },
+      {
+        "view": "zhima.allProjects",
+        "contents": "全部文件夹下的对话（按项目分组，对话直接列在项目下方）。\n\n单击项目名切换工作目录 · 单击对话恢复"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zhima.newChat",
+        "title": "智码助手: 新建对话（选择工作文件夹）",
+        "icon": "$(add)"
+      },
+      {
+        "command": "zhima.pickWorkFolder",
+        "title": "智码助手: 更改工作目录",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "zhima.setRunnablePath",
+        "title": "智码助手: 设置 CLI 路径",
+        "icon": "$(folder-library)"
+      },
+      {
+        "command": "zhima.startAssistant",
+        "title": "智码助手: 在终端启动",
+        "icon": "$(play)"
+      },
+      {
+        "command": "zhima.refreshFiles",
+        "title": "智码助手: 刷新文件",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "zhima.refreshHistory",
+        "title": "智码助手: 刷新对话列表",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "zhima.switchToProject",
+        "title": "智码助手: 切换到此项目",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "zhima.attachToChat",
+        "title": "智码助手: 附加到对话",
+        "icon": "$(link)"
+      },
+      {
+        "command": "zhima.insertPathToTerminal",
+        "title": "智码助手: 附加到对话（@路径）",
+        "icon": "$(link)"
+      },
+      {
+        "command": "zhima.resumeSession",
+        "title": "智码助手: 继续此对话",
+        "icon": "$(history)"
+      },
+      {
+        "command": "zhima.deleteSession",
+        "title": "智码助手: 删除此对话",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "zhima.deleteProject",
+        "title": "智码助手: 删除此项目",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "zhima.openFile",
+        "title": "智码助手: 打开文件"
+      },
+      {
+        "command": "zhima.copyCwd",
+        "title": "智码助手: 复制当前工作目录"
+      },
+      {
+        "command": "zhima.applyWorkbenchLayout",
+        "title": "智码助手: 应用 Cursor 式布局",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "zhima.focusAgentTerminal",
+        "title": "智码助手: 聚焦 Agent 终端",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "zhima.focusAgentSidebar",
+        "title": "智码助手: 聚焦 Agent 侧栏",
+        "icon": "$(layout-sidebar-left)"
+      },
+      {
+        "command": "zhima.applyPlcnextTheme",
+        "title": "智码助手: 应用 PLCnext 配色",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "zhima.restoreColorTheme",
+        "title": "智码助手: 恢复原配色",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "zhima.collapseAllProjects",
+        "title": "智码助手: 折叠全部项目",
+        "icon": {
+          "light": "media/collapse-all.svg",
+          "dark": "media/collapse-all.svg"
+        }
+      },
+      {
+        "command": "zhima.collapseAllFiles",
+        "title": "智码助手: 折叠全部文件",
+        "icon": {
+          "light": "media/collapse-all.svg",
+          "dark": "media/collapse-all.svg"
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "zhima.newChat",
+        "key": "cmd+shift+n",
+        "mac": "cmd+shift+n",
+        "when": "editorTextFocus || terminalFocus"
+      },
+      {
+        "command": "zhima.focusAgentTerminal",
+        "key": "cmd+shift+l",
+        "mac": "cmd+shift+l"
+      },
+      {
+        "command": "zhima.focusAgentSidebar",
+        "key": "cmd+shift+1",
+        "mac": "cmd+shift+1"
+      },
+      {
+        "command": "zhima.applyWorkbenchLayout",
+        "key": "cmd+shift+0",
+        "mac": "cmd+shift+0"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "zhima.newChat",
+          "when": "view == zhima.currentAgent",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zhima.refreshFiles",
+          "when": "view == zhima.workspaceFiles",
+          "group": "navigation"
+        },
+        {
+          "command": "zhima.pickWorkFolder",
+          "when": "view == zhima.workspaceFiles || view == zhima.currentAgent || view == zhima.allProjects",
+          "group": "navigation@2"
+        },
+        {
+          "command": "zhima.setRunnablePath",
+          "when": "view == zhima.workspaceFiles || view == zhima.currentAgent || view == zhima.allProjects",
+          "group": "navigation@3"
+        },
+        {
+          "command": "zhima.refreshHistory",
+          "when": "view == zhima.currentAgent || view == zhima.allProjects",
+          "group": "navigation"
+        },
+        {
+          "command": "zhima.collapseAllProjects",
+          "when": "view == zhima.allProjects",
+          "group": "navigation@0"
+        },
+        {
+          "command": "zhima.collapseAllFiles",
+          "when": "view == zhima.workspaceFiles",
+          "group": "navigation@0"
+        },
+        {
+          "command": "zhima.startAssistant",
+          "when": "view == zhima.workspaceFiles || view == zhima.currentAgent || view == zhima.allProjects",
+          "group": "navigation"
+        },
+        {
+          "command": "zhima.applyWorkbenchLayout",
+          "when": "view == zhima.workspaceFiles || view == zhima.currentAgent || view == zhima.allProjects",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zhima.applyPlcnextTheme",
+          "when": "view == zhima.workspaceFiles || view == zhima.currentAgent || view == zhima.allProjects",
+          "group": "navigation@10"
+        },
+        {
+          "command": "zhima.restoreColorTheme",
+          "when": "view == zhima.workspaceFiles || view == zhima.currentAgent || view == zhima.allProjects",
+          "group": "navigation@11"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "zhima.openFile",
+          "when": "view == zhima.workspaceFiles && viewItem == zhimaFile",
+          "group": "inline@1"
+        },
+        {
+          "command": "zhima.attachToChat",
+          "when": "view == zhima.workspaceFiles && viewItem == zhimaFile",
+          "group": "inline@2"
+        },
+        {
+          "command": "zhima.attachToChat",
+          "when": "view == zhima.workspaceFiles && viewItem == zhimaDir",
+          "group": "1_modification"
+        },
+        {
+          "command": "zhima.pickWorkFolder",
+          "when": "view == zhima.workspaceFiles && viewItem == zhimaCwdHeader",
+          "group": "navigation"
+        },
+        {
+          "command": "zhima.resumeSession",
+          "when": "(view == zhima.currentAgent || view == zhima.allProjects) && viewItem == zhimaSession",
+          "group": "inline@1"
+        },
+        {
+          "command": "zhima.deleteSession",
+          "when": "(view == zhima.currentAgent || view == zhima.allProjects) && viewItem == zhimaSession",
+          "group": "inline@2"
+        },
+        {
+          "command": "zhima.switchToProject",
+          "when": "view == zhima.allProjects && viewItem == zhimaProjectGroup",
+          "group": "inline@0"
+        },
+        {
+          "command": "zhima.deleteProject",
+          "when": "view == zhima.allProjects && (viewItem == zhimaProjectGroup || viewItem == zhimaProjectGroupCurrent)",
+          "group": "inline@2"
+        }
+      ]
+    }
+  }
+}

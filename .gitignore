@@ -1,0 +1,49 @@
+# 依赖、构建产物与本地测试缓存
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.turbo/
+*.tsbuildinfo
+*.vsix
+.vscode-test/
+.vscode-test-web/
+/vendor/superpowers/
+
+# 系统文件、日志与临时文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.swp
+*.swo
+
+# 本地密钥、环境变量与机器专属的 MCP 配置；示例模板可入库
+.env
+.env.*
+!.env.example
+!.env.*.example
+/.ssh/
+/.mcp.json
+/.mcp.local.json
+/knowledge/api key.docx
+/knowledge/plcnext_cloud_ed25519
+
+# Claude 本地配置；共享设置、示例与说明可入库
+/.claude/*
+!/.claude/settings.json
+!/.claude/settings.local.json.example
+!/.claude/settings.local.json.beehears.example
+!/.claude/模型接口与本机密钥配置.md
+
+# 编辑器配置；保留共享的 VS Code 设置
+.idea/
+/.vscode/*
+!/.vscode/launch.json
+!/.vscode/extensions.json
+!/.vscode/settings.json
+
+# 本地分支副本
+/_other-branches/

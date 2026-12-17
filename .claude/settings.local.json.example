@@ -1,0 +1,9 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.kimi.com/coding/",
+    "ANTHROPIC_API_KEY": "YOUR_KIMI_API_KEY",
+    "ANTHROPIC_MODEL": "kimi-for-coding",
+    "CLAUDE_CODE_LOCALE": "zh-CN",
+    "ENABLE_TOOL_SEARCH": "false"
+  }
+}

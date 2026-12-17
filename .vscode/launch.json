@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "▶ 智码助手扩展（开发调试）",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}/vscode-extension"],
+      "outFiles": ["${workspaceFolder}/vscode-extension/**/*.js"],
+      "presentation": {
+        "group": "智码助手",
+        "order": 1
+      }
+    },
+    {
+      "name": "▶ 智码助手扩展（工作区在上层 CustomCC 时）",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/智码助手/vscode-extension"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/智码助手/vscode-extension/**/*.js"
+      ],
+      "presentation": {
+        "group": "智码助手",
+        "order": 2
+      }
+    }
+  ]
+}

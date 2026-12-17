@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V15" />
+  <DocumentInfo>
+    <Created>2026-05-25T00:00:00.0000000Z</Created>
+    <ExportSettings WithDefaults="true" />
+  </DocumentInfo>
+  <SW.Blocks.FB ID="0">
+    <AttributeList>
+      <HeaderAuthor></HeaderAuthor>
+      <HeaderFamily></HeaderFamily>
+      <HeaderName></HeaderName>
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v4">
+  <Section Name="Input">
+    <Member Name="StartButton" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">启动按钮 (I0.0)</MultiLanguageText></Comment></Member>
+    <Member Name="StopButton" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">停止按钮 (I0.1)</MultiLanguageText></Comment></Member>
+    <Member Name="EStopButton" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">急停按钮 (I0.2)</MultiLanguageText></Comment></Member>
+    <Member Name="Overload" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">过载保护 (I0.3)</MultiLanguageText></Comment></Member>
+    <Member Name="RunFeedback" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">运行反馈 (I0.4)</MultiLanguageText></Comment></Member>
+    <Member Name="ResetButton" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">复位按钮 (I0.5)</MultiLanguageText></Comment></Member>
+  </Section>
+  <Section Name="Output">
+    <Member Name="MotorContactor" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">电机接触器 (Q0.0)</MultiLanguageText></Comment></Member>
+    <Member Name="RunLamp" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">运行指示灯 (Q0.1)</MultiLanguageText></Comment></Member>
+    <Member Name="FaultLamp" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">故障报警灯 (Q0.2)</MultiLanguageText></Comment></Member>
+  </Section>
+  <Section Name="InOut" />
+  <Section Name="Static">
+    <Member Name="RunFlag" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">运行标志 M0.0</MultiLanguageText></Comment></Member>
+    <Member Name="FaultLatch" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">故障锁定 M0.1</MultiLanguageText></Comment></Member>
+    <Member Name="FeedbackTimeout" Datatype="Bool" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">反馈超时 M0.2</MultiLanguageText></Comment></Member>
+    <Member Name="T1" Datatype="TON" Accessibility="Public"><AttributeList><BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute><BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute></AttributeList><Comment><MultiLanguageText Lang="zh-CN">启动反馈定时器</MultiLanguageText></Comment></Member>
+  </Section>
+  <Section Name="Temp" />
+  <Section Name="Constant" />
+  <Section Name="Return">
+    <Member Name="Ret_Val" Datatype="Void" Accessibility="Public" />
+  </Section>
+</Sections></Interface>
+      <IsIECCheckEnabled>false</IsIECCheckEnabled>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>FB1_ConveyorBelt</Name>
+      <Number>1</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <SetENOAutomatically>false</SetENOAutomatically>
+      <UDABlockProperties />
+    </AttributeList>
+    <ObjectList>
+      <SW.Blocks.CompileUnit ID="1" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkTitle><MultiLanguageText Lang="zh-CN">Network 1: 启动自锁回路</MultiLanguageText></NetworkTitle>
+          <NetworkComment><MultiLanguageText Lang="zh-CN">启动条件：急停正常+停止正常+无过载+无故障锁定。按下启动按钮置位运行标志并自锁。</MultiLanguageText></NetworkComment>
+        </AttributeList>
+        <ObjectList>
+          <SW.Blocks.LAD.Network ID="2">
+            <Parts>
+              <Part Name="Contact" UId="21">
+                <Symbol><Component Name="EStopButton"/></Symbol>
+                <Negated>true</Negated>
+              </Part>
+              <Part Name="Contact" UId="22">
+                <Symbol><Component Name="StopButton"/></Symbol>
+                <Negated>true</Negated>
+              </Part>
+              <Part Name="Contact" UId="23">
+                <Symbol><Component Name="Overload"/></Symbol>
+                <Negated>true</Negated>
+              </Part>
+              <Part Name="Contact" UId="24">
+                <Symbol><Component Name="FaultLatch"/></Symbol>
+                <Negated>true</Negated>
+              </Part>
+              <Part Name="Contact" UId="25">
+                <Symbol><Component Name="StartButton"/></Symbol>
+              </Part>
+              <Part Name="Contact" UId="26">
+                <Symbol><Component Name="RunFlag"/></Symbol>
+              </Part>
+              <Part Name="Coil" UId="27">
+                <Symbol><Component Name="RunFlag"/></Symbol>
+                <Set>true</Set>
+              </Part>
+            </Parts>
+            <Wires>
+              <Wire UId="28"><Powerrail /><NameCon UId="21" Name="in"/></Wire>
+              <Wire UId="29"><IdentCon UId="21" Name="out"/><NameCon UId="22" Name="in"/></Wire>
+              <Wire UId="30"><IdentCon UId="22" Name="out"/><NameCon UId="23" Name="in"/></Wire>
+              <Wire UId="31"><IdentCon UId="23" Name="out"/><NameCon UId="24" Name="in"/></Wire>
+              <Wire UId="32"><IdentCon UId="24" Name="out"/><NameCon UId="25" Name="in"/></Wire>
+              <Wire UId="33"><IdentCon UId="25" Name="out"/><NameCon UId="26" Name="in"/></Wire>
+              <Wire UId="34"><IdentCon UId="26" Name="out"/><NameCon UId="27" Name="in"/></Wire>
+            </Wires>
+          </SW.Blocks.LAD.Network>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="3" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkTitle><MultiLanguageText Lang="zh-CN">Network 2: 电机接触器输出</MultiLanguageText></NetworkTitle>
+          <NetworkComment><MultiLanguageText Lang="zh-CN">运行标志为1时输出电机接触器Q0.0</MultiLanguageText></NetworkComment>
+        </AttributeList>
+        <ObjectList>
+          <SW.Blocks.LAD.Network ID="4">
+            <Parts>
+              <Part Name="Contact" UId="41">
+                <Symbol><Component Name="RunFlag"/></Symbol>
+              </Part>
+              <Part Name="Coil" UId="42">
+                <Symbol><Component Name="MotorContactor"/></Symbol>
+              </Part>
+            </Parts>
+            <Wires>
+              <Wire UId="43"><Powerrail /><NameCon UId="41" Name="in"/></Wire>
+              <Wire UId="44"><IdentCon UId="41" Name="out"/><NameCon UId="42" Name="in"/></Wire>
+            </Wires>
+          </SW.Blocks.LAD.Network>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="5" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkTitle><MultiLanguageText Lang="zh-CN">Network 3: 启动反馈检测</MultiLanguageText></NetworkTitle>
+          <NetworkComment><MultiLanguageText Lang="zh-CN">Q0.0输出后启动定时器T1，3秒内I0.4未接通则置位反馈超时故障M0.2</MultiLanguageText></NetworkComment>
+        </AttributeList>
+        <ObjectList>
+          <SW.Blocks.LAD.Network ID="6">
+            <Parts>
+              <Part Name="Contact" UId="61">
+                <Symbol><Component Name="MotorContactor"/></Symbol>
+              </Part>
+              <Part Name="Contact" UId="62">
+                <Symbol><Component Name="RunFeedback"/></Symbol>
+                <Negated>true</Negated>
+              </Part>
+              <Part Name="TON" UId="63" LibraryState="BuiltIn">
+                <TemplateValue Name="time_type" Type="Type">Time</TemplateValue>
+                <Parameter Name="PT" Section="Input" Type="Time">
+                  <Value>T#3S</Value>
+                </Parameter>
+              </Part>
+              <Part Name="Coil" UId="64">
+                <Symbol><Component Name="FeedbackTimeout"/></Symbol>
+                <Set>true</Set>
+              </Part>
+            </Parts>
+            <Wires>
+              <Wire UId="65"><Powerrail /><NameCon UId="61" Name="in"/></Wire>
+              <Wire UId="66"><IdentCon UId="61" Name="out"/><NameCon UId="62" Name="in"/></Wire>
+              <Wire UId="67"><IdentCon UId="62" Name="out"/><NameCon UId="63" Name="IN"/></Wire>
+              <Wire UId="68"><IdentCon UId="63" Name="Q"/><NameCon UId="64" Name="in"/></Wire>
+            </Wires>
+          </SW.Blocks.LAD.Network>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="7" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkTitle><MultiLanguageText Lang="zh-CN">Network 4: 故障锁定</MultiLanguageText></NetworkTitle>
+          <NetworkComment><MultiLanguageText Lang="zh-CN">过载断开或反馈超时时置位故障锁定M0.1</MultiLanguageText></NetworkComment>
+        </AttributeList>
+        <ObjectList>
+          <SW.Blocks.LAD.Network ID="8">
+            <Parts>
+              <Part Name="Contact" UId="81">
+                <Symbol><Component Name="Overload"/></Symbol>
+                <Negated>true</Negated>
+              </Part>
+              <Part Name="Contact" UId="82">
+                <Symbol><Component Name="FeedbackTimeout"/></Symbol>
+              </Part>
+              <Part Name="Coil" UId="83">
+                <Symbol><Component Name="FaultLatch"/></Symbol>
+                <Set>true</Set>
+              </Part>
+            </Parts>
+            <Wires>
+              <Wire UId="84"><Powerrail /><NameCon UId="81" Name="in"/></Wire>
+              <Wire UId="85"><IdentCon UId="81" Name="out"/><NameCon UId="82" Name="in"/></Wire>
+              <Wire UId="86"><IdentCon UId="82" Name="out"/><NameCon UId="83" Name="in"/></Wire>
+            </Wires>
+          </SW.Blocks.LAD.Network>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="9" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkTitle><MultiLanguageText Lang="zh-CN">Network 5: 故障复位</MultiLanguageText></NetworkTitle>
+          <NetworkComment><MultiLanguageText Lang="zh-CN">按下复位按钮I0.5，复位M0.1和M0.2</MultiLanguageText></NetworkComment>
+        </AttributeList>
+        <ObjectList>
+          <SW.Blocks.LAD.Network ID="10">
+            <Parts>
+              <Part Name="Contact" UId="101">
+                <Symbol><Component Name="ResetButton"/></Symbol>
+              </Part>
+              <Part Name="Coil" UId="102">
+                <Symbol><Component Name="FaultLatch"/></Symbol>
+                <Reset>true</Reset>
+              </Part>
+              <Part Name="Coil" UId="103">
+                <Symbol><Component Name="FeedbackTimeout"/></Symbol>
+                <Reset>true</Reset>
+              </Part>
+            </Parts>
+            <Wires>
+              <Wire UId="104"><Powerrail /><NameCon UId="101" Name="in"/></Wire>
+              <Wire UId="105"><IdentCon UId="101" Name="out"/><NameCon UId="102" Name="in"/></Wire>
+              <Wire UId="106"><IdentCon UId="102" Name="out"/><NameCon UId="103" Name="in"/></Wire>
+            </Wires>
+          </SW.Blocks.LAD.Network>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="11" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkTitle><MultiLanguageText Lang="zh-CN">Network 6: 运行指示灯</MultiLanguageText></NetworkTitle>
+        </AttributeList>
+        <ObjectList>
+          <SW.Blocks.LAD.Network ID="12">
+            <Parts>
+              <Part Name="Contact" UId="121">
+                <Symbol><Component Name="RunFlag"/></Symbol>
+              </Part>
+              <Part Name="Coil" UId="122">
+                <Symbol><Component Name="RunLamp"/></Symbol>
+              </Part>
+            </Parts>
+            <Wires>
+              <Wire UId="123"><Powerrail /><NameCon UId="121" Name="in"/></Wire>
+              <Wire UId="124"><IdentCon UId="121" Name="out"/><NameCon UId="122" Name="in"/></Wire>
+            </Wires>
+          </SW.Blocks.LAD.Network>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="13" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkTitle><MultiLanguageText Lang="zh-CN">Network 7: 故障报警灯</MultiLanguageText></NetworkTitle>
+        </AttributeList>
+        <ObjectList>
+          <SW.Blocks.LAD.Network ID="14">
+            <Parts>
+              <Part Name="Contact" UId="141">
+                <Symbol><Component Name="FaultLatch"/></Symbol>
+              </Part>
+              <Part Name="Coil" UId="142">
+                <Symbol><Component Name="FaultLamp"/></Symbol>
+              </Part>
+            </Parts>
+            <Wires>
+              <Wire UId="143"><Powerrail /><NameCon UId="141" Name="in"/></Wire>
+              <Wire UId="144"><IdentCon UId="141" Name="out"/><NameCon UId="142" Name="in"/></Wire>
+            </Wires>
+          </SW.Blocks.LAD.Network>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+    </ObjectList>
+  </SW.Blocks.FB>
+</Document>
