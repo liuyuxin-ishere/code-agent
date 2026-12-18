@@ -1,4 +1,4 @@
-# 智码助手（Zhima Assistant）
+# Code Agent
 
 ## 1. 项目简介
 
