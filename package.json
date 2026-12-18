@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "bun run ./src/dev-entry.ts",
     "start": "bun run ./src/dev-entry.ts",
+    "web": "bun run ./src/web/server.ts",
     "version": "bun run ./src/dev-entry.ts --version",
     "postinstall": "bash scripts/install-superpowers.sh || true"
   },

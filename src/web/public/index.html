@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>智码助手 · 工作台</title>
+    <link rel="stylesheet" href="/workbench.css">
+    <script type="module" src="/workbench.js"></script>
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-logo" viewBox="0 0 24 24"><path d="m8 6-5 6 5 6m8-12 5 6-5 6m-2-14-4 16"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-bubble" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 10h7m-7 4h4"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c1.1 5.2 3.3 7.4 8.5 8.5-5.2 1.1-7.4 3.3-8.5 8.5-1.1-5.2-3.3-7.4-8.5-8.5 5.2-1.1 7.4-3.3 8.5-8.5ZM20 16v5m-2.5-2.5h5"/></symbol>
+    </svg>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon"><use href="#i-logo"></use></svg></span>
+        <span>智码助手</span><span class="divider" aria-hidden="true"></span><span class="muted brand-view">工作台</span>
+      </div>
+      <div class="workspace-pill"><svg class="icon"><use href="#i-folder"></use></svg><span id="workspace-name">正在连接…</span></div>
+    </header>
+
+    <nav class="mobile-tabs" aria-label="工作台面板">
+      <button type="button" data-panel="workspace" aria-controls="workspace-pane" aria-pressed="false">工作区</button>
+      <button type="button" data-panel="chat" aria-controls="chat-pane" aria-pressed="true">对话</button>
+      <button type="button" data-panel="code" aria-controls="code-pane" aria-pressed="false">代码</button>
+    </nav>
+
+    <main class="workbench" data-panel="chat">
+      <aside class="workspace-pane" id="workspace-pane" aria-label="工作区">
+        <section class="sidebar-section sessions-section" aria-labelledby="sessions-title">
+          <div class="section-heading">
+            <h2 id="sessions-title">Agent 对话</h2>
+            <button type="button" class="icon-button" id="new-session" aria-label="新建对话" title="新建对话"><svg class="icon"><use href="#i-plus"></use></svg></button>
+          </div>
+          <ul id="sessions" class="sidebar-list"></ul>
+        </section>
+        <section class="sidebar-section files-section" aria-labelledby="files-title">
+          <div class="section-heading"><h2 id="files-title">文件目录</h2><svg class="icon muted"><use href="#i-folder"></use></svg></div>
+          <div class="tree-container" id="file-tree" aria-busy="true"><p class="side-note">正在读取工作区…</p></div>
+        </section>
+      </aside>
+
+      <section class="chat-pane" id="chat-pane" aria-labelledby="chat-title">
+        <div class="pane-heading">
+          <svg class="icon muted"><use href="#i-bubble"></use></svg>
+          <h1 id="chat-title">新对话</h1>
+          <span class="pane-tail">Agent</span>
+        </div>
+        <div class="conversation" id="conversation">
+          <div class="welcome" id="welcome">
+            <span class="welcome-mark"><svg class="icon"><use href="#i-spark"></use></svg></span>
+            <h2>今天想做什么？</h2>
+            <p>和 Agent 一起读代码、梳理项目，或讨论下一步实现。</p>
+            <div class="suggestions">
+              <button type="button" data-prompt="请帮我梳理这个项目的目录结构和主要模块。"><svg class="icon"><use href="#i-folder"></use></svg>了解项目结构</button>
+              <button type="button" id="suggest-file"><svg class="icon"><use href="#i-file"></use></svg>解释当前文件</button>
+            </div>
+          </div>
+          <ol class="messages" id="messages" aria-label="对话消息" aria-live="polite" hidden></ol>
+        </div>
+        <div class="composer-area">
+          <p class="composer-notice" id="chat-error" role="alert" hidden></p>
+          <form id="composer" class="composer">
+            <label class="sr-only" for="prompt">给 Agent 发消息</label>
+            <textarea id="prompt" placeholder="给 Agent 发消息…" rows="2" maxlength="16000" disabled></textarea>
+            <div class="composer-toolbar">
+              <span class="model-badge"><span aria-hidden="true"></span>使用本机模型配置</span>
+              <button class="send-button" id="send" type="submit" aria-label="发送消息" title="发送消息" disabled><svg class="icon"><use href="#i-arrow"></use></svg></button>
+            </div>
+          </form>
+          <p class="composer-hint">Enter 发送 · Shift + Enter 换行</p>
+        </div>
+      </section>
+
+      <section class="code-pane" id="code-pane" aria-labelledby="code-title">
+        <div class="pane-heading">
+          <svg class="icon muted"><use href="#i-logo"></use></svg>
+          <h2 id="code-title">代码详情</h2>
+          <span class="pane-tail">只读</span>
+        </div>
+        <div class="file-tab" id="file-tab" hidden>
+          <svg class="icon"><use href="#i-file"></use></svg><span id="file-name"></span>
+        </div>
+        <div class="breadcrumb" id="file-path" hidden></div>
+        <div class="code-body">
+          <p class="code-note" id="code-note" role="status">从文件目录中选择一个文件进行预览。</p>
+          <pre id="code-lines" aria-label="代码预览" hidden></pre>
+        </div>
+        <footer class="code-footer" id="file-meta" hidden></footer>
+      </section>
+    </main>
+  </body>
+</html>

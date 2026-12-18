@@ -31,12 +31,11 @@ Desktop.ini
 /knowledge/api key.docx
 /knowledge/plcnext_cloud_ed25519
 
-# Claude 本地配置；共享设置、示例与说明可入库
+# Claude 本地配置；共享设置与示例可入库
 /.claude/*
 !/.claude/settings.json
 !/.claude/settings.local.json.example
 !/.claude/settings.local.json.beehears.example
-!/.claude/模型接口与本机密钥配置.md
 
 # 编辑器配置；保留共享的 VS Code 设置
 .idea/
@@ -45,5 +44,7 @@ Desktop.ini
 !/.vscode/extensions.json
 !/.vscode/settings.json
 
-# 本地分支副本
+# 本地 Superpowers 文档、编辑器历史与分支副本
+/docs/superpowers/
+/.history/
 /_other-branches/
