@@ -45,5 +45,7 @@ Desktop.ini
 !/.vscode/extensions.json
 !/.vscode/settings.json
 
-# 本地分支副本
+# 本地文档、编辑器历史与分支副本
+/docs/
+/.history/
 /_other-branches/
